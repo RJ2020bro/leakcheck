@@ -1,0 +1,1 @@
+id,title,year,venue,doi_or_url,device,n_channels,task,n_subjects,window_s,window_overlap_pct,split_reported,subjects_held_out,trials_kept_together,reported_accuracy,model,leak_risk_low_med_high,notes
