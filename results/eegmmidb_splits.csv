@@ -1,0 +1,13 @@
+model,split,accuracy
+LDA,pooled: random windows,0.541127382460381
+LDA,pooled: whole trials,0.5392131102752004
+LDA,leave subjects out,0.5401626682632795
+LDA,per subject: random windows,0.5802958358807039
+LDA,per subject: whole trials,0.5307551707551708
+LDA,"per subject: train runs 1-2, test run 3",0.5455122655122655
+RandomForest,pooled: random windows,0.5475022100385651
+RandomForest,pooled: whole trials,0.5267145691534978
+RandomForest,leave subjects out,0.5247655692825149
+RandomForest,per subject: random windows,0.5877327656327884
+RandomForest,per subject: whole trials,0.5212457912457913
+RandomForest,"per subject: train runs 1-2, test run 3",0.5249144506287364

@@ -30,6 +30,33 @@ record the split, window overlap, whether subjects are held out, and the reporte
 Fill this yourself from the papers' methods sections: it is the research contribution and
 must be your own reading.
 
+## Real-data result (PhysioNet EEGMMIDB, 105 people)
+
+![leakcheck](figures/leakcheck_real_eeg.png)
+
+Left vs right motor imagery, C3/Cz/C4, log mu/beta power, 11 overlapping windows per trial
+(51,766 windows, 4,706 trials). Shrinkage LDA and random forest.
+
+| Split | LDA | Random forest |
+|---|---|---|
+| per person, random windows (leaky) | 0.580 | 0.588 |
+| pooled, random windows (leaky) | 0.541 | 0.548 |
+| pooled, whole trials | 0.539 | 0.527 |
+| per person, train runs 1-2, test run 3 | 0.546 | 0.525 |
+| leave people out | 0.540 | 0.525 |
+| per person, whole trials | 0.531 | 0.521 |
+
+**Shuffled-label control** (each trial gets a random label, so there is nothing real to learn):
+per-person random windows still score 0.583 (LDA) / 0.589 (RF) vs 0.541 / 0.530 for whole trials.
+The window-vs-trial gap is 0.042 / 0.059 with shuffled labels and 0.050 / 0.066 with real ones,
+positive in 102-104 of 105 people (Wilcoxon p < 1e-17). So almost all of the "per person, random
+windows" advantage is leakage, not brain signal.
+
+Honest caveats: these simple 3-channel features decode motor imagery only a few points above
+chance under every honest split; shuffled whole-trial scores sit slightly above 0.5 because of
+per-person class imbalance (report majority-class rate as chance). A stronger decoder (CSP,
+EEGNet, more channels) is the next test: does the leak shrink or grow? Data: `results/eegmmidb_*.csv`.
+
 ## Your research to-do (the parts judges will ask you about)
 
 - [ ] Write the hypothesis and research plan in your own words (ISEF rules: AI may not write it).
