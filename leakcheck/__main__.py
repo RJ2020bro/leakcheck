@@ -8,7 +8,36 @@ from leakcheck.data import eegbci, synthetic
 from leakcheck.evaluate import MODELS, SPLITS, run_splits
 
 
+def audit_cli(argv: list[str]) -> None:
+    """python -m leakcheck audit data.npz [--model lda] : npz with F (or X + sfreq), y, trial[, subject]"""
+    import numpy as np
+
+    from leakcheck.audit import audit
+    from leakcheck.evaluate import log_bandpower
+
+    ap = argparse.ArgumentParser(prog="leakcheck audit", description=audit_cli.__doc__)
+    ap.add_argument("npz")
+    ap.add_argument("--model", default="lda", choices=sorted(MODELS))
+    ap.add_argument("--out", default="", help="write the report as Markdown")
+    a = ap.parse_args(argv)
+    d = np.load(a.npz, allow_pickle=False)
+    F = d["F"] if "F" in d else log_bandpower(d["X"], float(d["sfreq"]))
+    rep = audit(F, d["y"], trial=d["trial"], subject=d.get("subject"),
+                model=a.model)
+    md = rep.to_markdown()
+    print(md)
+    if a.out:
+        with open(a.out, "w", encoding="utf-8") as f:
+            f.write(md + "\n")
+    raise SystemExit(2 if rep.leak_detected else 0)
+
+
 def main() -> None:
+    import sys
+
+    if len(sys.argv) > 1 and sys.argv[1] == "audit":
+        audit_cli(sys.argv[2:])
+        return
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", choices=["synthetic", "eegbci"], default="synthetic")
     ap.add_argument("--subjects", default="1-10", help="EEGMMIDB subject range, e.g. 1-20")

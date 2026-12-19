@@ -12,6 +12,21 @@ Same features, same models; only the train/test split changes:
 | `within_subject_chrono` | Per subject, earlier trials train, later trials test | Honest (within-subject) |
 | `leave_subject_out` | Test on people the model never saw | Honest (cross-subject) |
 
+## Audit your own decoder
+
+```bash
+pip install -e .            # or: pip install leakcheck-eeg (once published)
+leakcheck audit data.npz    # npz with F (features) or X + sfreq, y, trial, optional subject
+```
+
+```python
+from leakcheck import audit
+report = audit(features, labels, trial=trial_ids, subject=subject_ids, model="lda")
+print(report.to_markdown())   # verdict, gap with real and shuffled labels, the number to report
+```
+
+The CLI exits with code 2 when it finds a leak, so it can gate a CI pipeline.
+
 ## Run
 
 ```bash
