@@ -72,6 +72,28 @@ chance under every honest split; shuffled whole-trial scores sit slightly above 
 per-person class imbalance (report majority-class rate as chance). A stronger decoder (CSP,
 EEGNet, more channels) is the next test: does the leak shrink or grow? Data: `results/eegmmidb_*.csv`.
 
+## Does the leak grow with stronger decoders and more overlap? (2026-12-20)
+
+![leak vs overlap](figures/leakcheck_overlap_decoders.png)
+
+Same 105 people, 1 s windows at 0%, 50% and 75% overlap, three decoders (log band power + LDA,
+CSP + LDA, Riemannian tangent space + logistic regression). Inflation = per-person random-window
+accuracy minus whole-trial accuracy, mean over people with 95% intervals.
+
+| Overlap | Band power (real / shuffled) | CSP + LDA (real / shuffled) | Riemannian (real / shuffled) |
+|---|---|---|---|
+| 0% | 0.005 / 0.006 | 0.009 / 0.014 | 0.012 / 0.010 |
+| 50% | 0.019 / 0.023 | 0.040 / 0.047 | 0.035 / 0.048 |
+| 75% | 0.041 / 0.041 | 0.051 / 0.062 | 0.055 / 0.070 |
+
+Two findings. (1) The leak is driven by window overlap: with no overlap the inflation is about one
+point for every decoder; at 75% overlap it reaches 4 to 7 points. (2) Stronger decoders leak more:
+CSP and Riemannian inflate accuracy more than band power at 50% and 75%. The inflation is as large
+or larger with shuffled labels, so it is memorised trial identity, not brain signal. Honest
+whole-trial accuracy is 0.57-0.58 for CSP and Riemannian and 0.53 for band power. Data:
+`results/eegmmidb_overlap_decoders_per_person.csv`, summary `results/leakcheck_overlap_decoders_summary.csv`,
+code `experiments/overlap_decoders.py`. EEGNet is still to test.
+
 ## Your research to-do (the parts judges will ask you about)
 
 - [ ] Write the hypothesis and research plan in your own words (ISEF rules: AI may not write it).

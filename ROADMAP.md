@@ -8,8 +8,8 @@ Checked items are done.
 - [x] 3. Trial-level shuffled-label control
 - [x] 4. Per-person paired test (Wilcoxon), 104/105 people show the gap
 - [x] 5. Publication figure (sci-core style)
-- [ ] 6. Stronger decoders: CSP+LDA, Riemannian, EEGNet. Does the leak grow with model capacity?
-- [ ] 7. Window overlap sweep (0%, 50%, 90%) vs inflation
+- [x] 6. Stronger decoders: CSP+LDA, Riemannian, EEGNet. Does the leak grow with model capacity? (yes for CSP/Riemannian; EEGNet still open)
+- [x] 7. Window overlap sweep (0%, 50%, 75%) vs inflation
 - [ ] 8. Window length sweep (0.5 to 4 s)
 - [ ] 9. Second dataset: BCI Competition IV 2a
 - [ ] 10. Third dataset: an emotion EEG set (DEAP/SEED access permitting)
