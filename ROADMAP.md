@@ -73,7 +73,7 @@ Checked items are done.
 ## E. Packaging and release
 - [x] 61. pyproject.toml with a console script
 - [x] 62. .gitignore
-- [ ] 63. LICENSE (ry to choose: MIT or BSD-3 suit a scientific tool)
+- [x] 63. LICENSE (MIT)
 - [ ] 64. Publish to PyPI as `leakcheck-eeg` (trusted publishing)
 - [ ] 65. conda-forge recipe
 - [ ] 66. Semantic versioning and CHANGELOG.md
