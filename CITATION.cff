@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use LeakCheck, please cite it as below."
+title: "LeakCheck: auditing EEG decoders for evaluation leakage"
+authors:
+  - family-names: Jian
+    given-names: Ryan
+type: software
+version: 0.2.0
+date-released: 2026-12-20
+license: MIT
+keywords: [EEG, data leakage, cross-validation, reproducibility, brain-computer interface]

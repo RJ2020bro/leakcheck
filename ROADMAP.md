@@ -79,7 +79,7 @@ Checked items are done.
 - [ ] 66. Semantic versioning and CHANGELOG.md
 - [ ] 67. Release workflow with signed artifacts
 - [ ] 68. Zenodo DOI per release
-- [ ] 69. CITATION.cff
+- [x] 69. CITATION.cff
 - [ ] 70. Docker image for reproducibility
 
 ## F. Documentation
