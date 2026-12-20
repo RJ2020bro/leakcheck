@@ -76,22 +76,26 @@ EEGNet, more channels) is the next test: does the leak shrink or grow? Data: `re
 
 ![leak vs overlap](figures/leakcheck_overlap_decoders.png)
 
-Same 105 people, 1 s windows at 0%, 50% and 75% overlap, three decoders (log band power + LDA,
+Same 105 people, 1 s windows at six overlaps (0 to 87.5%), three decoders (log band power + LDA,
 CSP + LDA, Riemannian tangent space + logistic regression). Inflation = per-person random-window
-accuracy minus whole-trial accuracy, mean over people with 95% intervals.
+accuracy minus whole-trial accuracy, mean over people with 95% intervals across people.
 
 | Overlap | Band power (real / shuffled) | CSP + LDA (real / shuffled) | Riemannian (real / shuffled) |
 |---|---|---|---|
 | 0% | 0.005 / 0.006 | 0.009 / 0.014 | 0.012 / 0.010 |
+| 25% | 0.007 / 0.011 | 0.024 / 0.032 | 0.023 / 0.032 |
 | 50% | 0.019 / 0.023 | 0.040 / 0.047 | 0.035 / 0.048 |
+| 62.5% | 0.024 / 0.027 | 0.040 / 0.051 | 0.047 / 0.059 |
 | 75% | 0.041 / 0.041 | 0.051 / 0.062 | 0.055 / 0.070 |
+| 87.5% | 0.051 / 0.060 | 0.059 / 0.077 | 0.065 / 0.086 |
 
 Two findings. (1) The leak is driven by window overlap: with no overlap the inflation is about one
-point for every decoder; at 75% overlap it reaches 4 to 7 points. (2) Stronger decoders leak more:
-CSP and Riemannian inflate accuracy more than band power at 50% and 75%. The inflation is as large
-or larger with shuffled labels, so it is memorised trial identity, not brain signal. Honest
-whole-trial accuracy is 0.57-0.58 for CSP and Riemannian and 0.53 for band power. Data:
-`results/eegmmidb_overlap_decoders_per_person.csv`, summary `results/leakcheck_overlap_decoders_summary.csv`,
+point for every decoder; it climbs steadily to 5 to 9 points at 87.5% overlap. (2) Stronger decoders
+leak more: CSP and Riemannian inflate accuracy more than band power at every overlap from 25% up.
+The inflation is as large or larger with shuffled labels, so it is memorised trial identity, not
+brain signal. Honest whole-trial accuracy is 0.57-0.58 for CSP and Riemannian and 0.53 for band
+power at every overlap. Data: `results/eegmmidb_overlap_decoders_per_person.csv` (every person,
+decoder, overlap and label condition), summary `results/leakcheck_overlap_decoders_summary.csv`,
 code `experiments/overlap_decoders.py`. EEGNet is still to test.
 
 ## Your research to-do (the parts judges will ask you about)
