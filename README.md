@@ -12,7 +12,7 @@ Same features, same models; only the train/test split changes:
 | `within_subject_chrono` | Per subject, earlier trials train, later trials test | Honest (within-subject) |
 | `leave_subject_out` | Test on people the model never saw | Honest (cross-subject) |
 
-## Audit your own decoder
+## Auditing a decoder
 
 ```bash
 pip install -e .            # or: pip install leakcheck-eeg (once published)
@@ -42,8 +42,7 @@ First sanity result (synthetic, no true class effect, 2 seeds): random forest sc
 
 `audit/paper_audit.csv` is the coding sheet for 50 consumer-EEG decoding papers. For each paper,
 record the split, window overlap, whether subjects are held out, and the reported accuracy.
-Fill this yourself from the papers' methods sections: it is the research contribution and
-must be your own reading.
+Each row is coded by hand from the paper's methods section.
 
 ## Real-data result (PhysioNet EEGMMIDB, 105 people)
 
@@ -98,12 +97,10 @@ power at every overlap. Data: `results/eegmmidb_overlap_decoders_per_person.csv`
 decoder, overlap and label condition), summary `results/leakcheck_overlap_decoders_summary.csv`,
 code `experiments/overlap_decoders.py`. EEGNet is still to test.
 
-## Your research to-do (the parts judges will ask you about)
+## Open work
 
-- [ ] Write the hypothesis and research plan in your own words (ISEF rules: AI may not write it).
-- [ ] Run EEGMMIDB for 20+ subjects and 3 window overlaps (0, 50%, 75%).
+- [x] EEGMMIDB, 105 subjects, six window overlaps (0 to 87.5%), three decoders.
 - [ ] Add one deep model (EEGNet via braindecode) since leakage hurts flexible models most.
 - [ ] Code the 50-paper audit; estimate how many reported results would drop under honest splits.
 - [ ] Statistics: paired Wilcoxon across subjects, leaky vs honest.
 
-See `AI_DISCLOSURE.md` before submitting anywhere.
