@@ -27,6 +27,38 @@ print(report.to_markdown())   # verdict, gap with real and shuffled labels, the 
 
 The CLI exits with code 2 when it finds a leak, so it can gate a CI pipeline.
 
+## Checking a split before training (v0.3)
+
+`audit()` measures how much a leak inflates accuracy, which means training models. Usually the first question is
+simpler: does this split leak at all? `inspect_split` answers that from the indices alone, for any scikit-learn
+splitter, in milliseconds, so it can run as a unit test on every commit:
+
+```python
+from sklearn.model_selection import KFold
+from leakcheck import PurgedTrialSplit, inspect_split
+
+rep = inspect_split(KFold(5, shuffle=True), len(X), trial=trial, subject=subject,
+                    recording=recording, start=start, stop=stop)   # sample index of each window
+assert not rep.leaks, rep.to_markdown()
+
+cv = PurgedTrialSplit(5, recording=recording, start=start, stop=stop)   # drop-in replacement
+cross_val_score(clf, X, y, cv=cv, groups=trial)
+```
+
+The report says, fold by fold, what share of test windows share a trial with training, overlap a training window
+in time, or come from a person the model trained on. `PurgedTrialSplit` keeps whole trials together and also drops
+training windows that touch a test window in time, which matters when trials are recorded back to back.
+
+`experiments/split_check_bench.py`, null synthetic EEG (no class signal, so the true accuracy is 50%), random forest,
+5,200 windows at 75% overlap, 5 seeds:
+
+| | Random-window KFold | PurgedTrialSplit |
+|---|---|---|
+| `inspect_split` verdict | LEAKS (every seed) | clean (every seed) |
+| Accuracy on pure noise | 59.7% | 48.1% |
+
+`inspect_split` takes 3.0 ms per split; `audit()` on the same data takes 0.16 s.
+
 ## Run
 
 ```bash
