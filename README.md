@@ -97,10 +97,14 @@ power at every overlap. Data: `results/eegmmidb_overlap_decoders_per_person.csv`
 decoder, overlap and label condition), summary `results/leakcheck_overlap_decoders_summary.csv`,
 code `experiments/overlap_decoders.py`. EEGNet is still to test.
 
+## Reporting checklist
+
+[REPORTING-CHECKLIST.md](REPORTING-CHECKLIST.md): six yes/no questions for anyone reporting or judging an EEG decoding result.
+
 ## Open work
 
 - [x] EEGMMIDB, 105 subjects, six window overlaps (0 to 87.5%), three decoders.
-- [ ] Add one deep model (EEGNet via braindecode) since leakage hurts flexible models most.
+- [x] Deep model: EEGNet on 40 people, 87.5% overlap, 1 s windows. Random-window split 60.6%, whole-trial split 52.7% (gap 7.8 points, p = 4e-10); shuffled labels give the same gap (8.5 points). The most flexible model leaks the most.
 - [ ] Code the 50-paper audit; estimate how many reported results would drop under honest splits.
 - [ ] Statistics: paired Wilcoxon across subjects, leaky vs honest.
 
