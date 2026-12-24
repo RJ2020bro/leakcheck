@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LeakCheck: how much of that EEG accuracy is the split?</title>
+<meta name="description" content="Overlapping windows let EEG decoders score well on data they have half seen. Slide the overlap and watch the accuracy inflate, with measured numbers from 105 people.">
+<meta name="theme-color" content="#0b0e12">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <img class="poster" src="poster.jpg" alt="">
+  <canvas class="scene" aria-hidden="true"></canvas>
+  <main class="panel">
+    <p class="kicker" style="color:#dcc07a">LeakCheck · Try it</p>
+    <h1>How much of that accuracy is the split?</h1>
+    <p class="lede">EEG decoders are trained on short overlapping windows. If windows from one trial land in both the training and the test set, the model scores well by recognising the trial, not the brain state.</p>
+
+    <section class="card" aria-labelledby="h-a">
+      <h2 id="h-a">Split the data</h2>
+      <div class="seg" id="split" role="group" aria-label="Split">
+        <button data-v="leaky" aria-pressed="true">Random windows</button><button data-v="honest" aria-pressed="false">Whole trials</button>
+      </div>
+      <canvas class="plot" id="tl" style="height:110px" role="img" aria-label="Three trials cut into windows; test windows that overlap training windows are marked"></canvas>
+      <p class="note"><span style="color:rgba(238,240,242,.6)">■</span> train &nbsp; <span style="color:#7cc4ff">■</span> test &nbsp; <span style="color:#ff9d5c">■</span> test window that shares samples with a training window</p>
+      <label class="note" for="ov">Window overlap: <b id="ovv">87.5%</b></label>
+      <input id="ov" type="range" min="0" max="5" step="1" value="5">
+    </section>
+
+    <section class="card" aria-labelledby="h-b">
+      <h2 id="h-b">What gets reported</h2>
+      <div class="seg" id="dec" role="group" aria-label="Decoder">
+        <button data-v="bp" aria-pressed="false">Band power</button><button data-v="csp" aria-pressed="false">CSP</button><button data-v="rie" aria-pressed="true">Riemannian</button>
+      </div>
+      <div class="big" id="acc" aria-live="polite">63.8%</div>
+      <div class="stats">
+        <div class="stat"><b id="infl">+6.5 pts</b>inflation, real labels</div>
+        <div class="stat"><b id="shuf">+8.6 pts</b>inflation, shuffled labels</div>
+      </div>
+      <p class="note">Shuffled labels carry no information, yet the leaky split still adds as many points. Stronger decoders leak more. Left/right motor imagery, 105 people, means.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-c">
+      <h2 id="h-c">Across seven tasks</h2>
+      <p class="note">On 581 person-task datasets from 161 people, inflation reached <b style="color:var(--ink)">7.6 points</b> at the usual 87.5% overlap. With shuffled labels on a block-design arithmetic task, the leaky split scored <b style="color:var(--ink)">96.8%</b>; the honest split gave 49.7%.</p>
+      <p class="note"><code>leakcheck audit</code> measures this for any dataset and decoder.</p>
+    </section>
+
+    <div class="foot"><span>Code private until publication.</span><a href="https://rj2020bro.github.io/ryan-jian/projects/leakcheck/">Project notes</a></div>
+  </main>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
