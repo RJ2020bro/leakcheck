@@ -142,6 +142,12 @@ code `experiments/overlap_decoders.py`. EEGNet is still to test.
 - [ ] Code the 50-paper audit; estimate how many reported results would drop under honest splits.
 - [ ] Statistics: paired Wilcoxon across subjects, leaky vs honest.
 
+## Data and code availability
+All code is in this repository under the MIT licence. The EEG comes from public datasets (PhysioNet EEGMMIDB and the
+other open datasets named in each section) and is downloaded by the experiment scripts, not stored here. Per-person
+result files are in `results/`; `experiments/overlap_decoders.py` and `experiments/multitask.py` regenerate them, and
+`tests/test_headline.py` checks the headline figures against them.
+
 ## Limitations
 
 - The decoders tested are classical (band power, CSP, Riemannian) plus one EEGNet run. Other deep models may leak more or less.
