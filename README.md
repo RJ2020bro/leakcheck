@@ -1,5 +1,7 @@
 # LeakCheck
 
+[![CI](https://github.com/RJ2020bro/leakcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/RJ2020bro/leakcheck/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 **Question:** how much do common evaluation shortcuts inflate reported EEG decoding accuracy,
 especially for low-channel consumer headsets?
 
@@ -140,3 +142,9 @@ code `experiments/overlap_decoders.py`. EEGNet is still to test.
 - [ ] Code the 50-paper audit; estimate how many reported results would drop under honest splits.
 - [ ] Statistics: paired Wilcoxon across subjects, leaky vs honest.
 
+## Limitations
+
+- The decoders tested are classical (band power, CSP, Riemannian) plus one EEGNet run. Other deep models may leak more or less.
+- Most results use few channels and motor imagery. Inflation depends on the task, the window length and the overlap, so audit your own pipeline rather than reuse these numbers.
+- LeakCheck finds leakage from overlapping windows and trials split across train and test. It does not detect every kind of leakage, such as preprocessing fitted on the full dataset.
+- Reported values are means over people; individual people vary widely.
