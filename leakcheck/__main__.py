@@ -19,12 +19,19 @@ def audit_cli(argv: list[str]) -> None:
     ap.add_argument("npz")
     ap.add_argument("--model", default="lda", choices=sorted(MODELS))
     ap.add_argument("--out", default="", help="write the report as Markdown")
+    ap.add_argument("--json", default="", help="write the report as JSON")
+    ap.add_argument("--boot", type=int, default=0, help="trial-bootstrap resamples for 95%% CIs (e.g. 1000)")
+    ap.add_argument("--permutations", type=int, default=0,
+                    help="trial-level label shuffles for a permutation p-value (e.g. 100)")
     a = ap.parse_args(argv)
     d = np.load(a.npz, allow_pickle=False)
     F = d["F"] if "F" in d else log_bandpower(d["X"], float(d["sfreq"]))
     rep = audit(F, d["y"], trial=d["trial"], subject=d.get("subject"),
-                model=a.model)
+                model=a.model, n_boot=a.boot, n_permutations=a.permutations)
     md = rep.to_markdown()
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as f:
+            f.write(rep.to_json(indent=2) + "\n")
     print(md)
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:

@@ -1,5 +1,7 @@
 # LeakCheck
 
+[![CI](https://github.com/RJ2020bro/leakcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/RJ2020bro/leakcheck/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 **Question:** how much do common evaluation shortcuts inflate reported EEG decoding accuracy,
 especially for low-channel consumer headsets?
 
@@ -23,9 +25,46 @@ leakcheck audit data.npz    # npz with F (features) or X + sfreq, y, trial, opti
 from leakcheck import audit
 report = audit(features, labels, trial=trial_ids, subject=subject_ids, model="lda")
 print(report.to_markdown())   # verdict, gap with real and shuffled labels, the number to report
+# optional: 95% CIs that resample whole trials (or people), and a permutation p-value
+report = audit(features, labels, trial=trial_ids, subject=subject_ids, n_boot=1000, n_permutations=100)
+# any sklearn estimator works, and the report can be saved as JSON
+report = audit(features, labels, trial=trial_ids, model=my_pipeline)
+open("audit.json", "w").write(report.to_json(indent=2))
 ```
 
 The CLI exits with code 2 when it finds a leak, so it can gate a CI pipeline.
+
+## Checking a split before training (v0.3)
+
+`audit()` measures how much a leak inflates accuracy, which means training models. Usually the first question is
+simpler: does this split leak at all? `inspect_split` answers that from the indices alone, for any scikit-learn
+splitter, in milliseconds, so it can run as a unit test on every commit:
+
+```python
+from sklearn.model_selection import KFold
+from leakcheck import PurgedTrialSplit, inspect_split
+
+rep = inspect_split(KFold(5, shuffle=True), len(X), trial=trial, subject=subject,
+                    recording=recording, start=start, stop=stop)   # sample index of each window
+assert not rep.leaks, rep.to_markdown()
+
+cv = PurgedTrialSplit(5, recording=recording, start=start, stop=stop)   # drop-in replacement
+cross_val_score(clf, X, y, cv=cv, groups=trial)
+```
+
+The report says, fold by fold, what share of test windows share a trial with training, overlap a training window
+in time, or come from a person the model trained on. `PurgedTrialSplit` keeps whole trials together and also drops
+training windows that touch a test window in time, which matters when trials are recorded back to back.
+
+`experiments/split_check_bench.py`, null synthetic EEG (no class signal, so the true accuracy is 50%), random forest,
+5,200 windows at 75% overlap, 5 seeds:
+
+| | Random-window KFold | PurgedTrialSplit |
+|---|---|---|
+| `inspect_split` verdict | LEAKS (every seed) | clean (every seed) |
+| Accuracy on pure noise | 59.7% | 48.1% |
+
+`inspect_split` takes 3.0 ms per split; `audit()` on the same data takes 0.16 s.
 
 ## Run
 
@@ -108,3 +147,15 @@ code `experiments/overlap_decoders.py`. EEGNet is still to test.
 - [ ] Code the 50-paper audit; estimate how many reported results would drop under honest splits.
 - [ ] Statistics: paired Wilcoxon across subjects, leaky vs honest.
 
+## Data and code availability
+All code is in this repository under the MIT licence. The EEG comes from public datasets (PhysioNet EEGMMIDB and the
+other open datasets named in each section) and is downloaded by the experiment scripts, not stored here. Per-person
+result files are in `results/`; `experiments/overlap_decoders.py` and `experiments/multitask.py` regenerate them, and
+`tests/test_headline.py` checks the headline figures against them.
+
+## Limitations
+
+- The decoders tested are classical (band power, CSP, Riemannian) plus one EEGNet run. Other deep models may leak more or less.
+- Most results use few channels and motor imagery. Inflation depends on the task, the window length and the overlap, so audit your own pipeline rather than reuse these numbers.
+- LeakCheck finds leakage from overlapping windows and trials split across train and test. It does not detect every kind of leakage, such as preprocessing fitted on the full dataset.
+- Reported values are means over people; individual people vary widely.
