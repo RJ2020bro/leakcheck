@@ -34,6 +34,11 @@
         <button data-v="bp" aria-pressed="false">Band power</button><button data-v="csp" aria-pressed="false">CSP</button><button data-v="rie" aria-pressed="true">Riemannian</button>
       </div>
       <div class="big" id="acc" aria-live="polite">63.8%</div>
+      <div class="cmp" aria-label="Both splits side by side">
+        <div class="cmp-r"><span>Whole trials</span><div class="cmp-b"><i id="cmpH"></i></div><b id="cmpHv">57.3%</b></div>
+        <div class="cmp-r"><span>Random windows</span><div class="cmp-b"><i id="cmpL" class="warn"></i></div><b id="cmpLv">63.8%</b></div>
+        <p class="note" style="font-size:13px">Bars start at 50%, chance for two classes. Same data, same decoder; only the split differs.</p>
+      </div>
       <div class="stats">
         <div class="stat"><b id="infl">+6.5 pts</b>inflation, real labels</div>
         <div class="stat"><b id="shuf">+8.6 pts</b>inflation, shuffled labels</div>
