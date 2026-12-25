@@ -52,6 +52,21 @@
       <p class="note"><code>leakcheck audit</code> measures this for any dataset and decoder.</p>
     </section>
 
+    <section class="card" aria-labelledby="h-d">
+      <h2 id="h-d">Check your own split</h2>
+      <p class="note"><code>inspect_split</code> reads only the split indices, so it runs in milliseconds and fits in a unit test. <code>PurgedTrialSplit</code> is the drop-in fix.</p>
+      <pre class="code" id="code-d"><code>from sklearn.model_selection import KFold
+from leakcheck import PurgedTrialSplit, inspect_split
+
+rep = inspect_split(KFold(5, shuffle=True), len(X), trial=trial,
+                    recording=recording, start=start, stop=stop)
+assert not rep.leaks, rep.to_markdown()
+
+cv = PurgedTrialSplit(5, recording=recording, start=start, stop=stop)
+cross_val_score(clf, X, y, cv=cv, groups=trial)</code></pre>
+      <div class="row"><button class="btn" data-copy="code-d">Copy code</button><span class="note">Install from the repo (pip install -e .).</span></div>
+    </section>
+
     <div class="foot"><a href="docs/">Docs</a><a href="https://github.com/RJ2020bro/leakcheck">Code (MIT)</a><a href="https://rj2020bro.github.io/ryan-jian/projects/leakcheck/">Project notes</a></div>
   </main>
 </div>
