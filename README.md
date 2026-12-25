@@ -25,6 +25,11 @@ leakcheck audit data.npz    # npz with F (features) or X + sfreq, y, trial, opti
 from leakcheck import audit
 report = audit(features, labels, trial=trial_ids, subject=subject_ids, model="lda")
 print(report.to_markdown())   # verdict, gap with real and shuffled labels, the number to report
+# optional: 95% CIs that resample whole trials (or people), and a permutation p-value
+report = audit(features, labels, trial=trial_ids, subject=subject_ids, n_boot=1000, n_permutations=100)
+# any sklearn estimator works, and the report can be saved as JSON
+report = audit(features, labels, trial=trial_ids, model=my_pipeline)
+open("audit.json", "w").write(report.to_json(indent=2))
 ```
 
 The CLI exits with code 2 when it finds a leak, so it can gate a CI pipeline.

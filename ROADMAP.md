@@ -14,8 +14,8 @@ Checked items are done.
 - [ ] 9. Second dataset: BCI Competition IV 2a
 - [ ] 10. Third dataset: an emotion EEG set (DEAP/SEED access permitting)
 - [ ] 11. Non-EEG check: ECG or EMG windows
-- [ ] 12. Effect size with bootstrap 95% CIs on every number
-- [ ] 13. Multiple shuffles (≥100) for a proper permutation p-value
+- [ ] 12. Effect size with bootstrap 95% CIs on every number (library ready: `audit(..., n_boot=1000)`; still to rerun on the paper results)
+- [ ] 13. Multiple shuffles (≥100) for a proper permutation p-value (library ready: `audit(..., n_permutations=100)`; still to rerun on the paper results)
 - [ ] 14. Paper audit: code 50+ published papers for split type (audit/paper_audit.csv)
 - [ ] 15. Estimate how many reported accuracies would drop below a clinical bar
 - [ ] 16. Preregister the hypotheses (OSF) before the paper audit
@@ -29,7 +29,7 @@ Checked items are done.
 - [x] 22. Markdown report with a verdict and the number to report
 - [x] 23. Input validation (one label per trial, shapes)
 - [ ] 24. `TrialKFold` and `LeaveSubjectOut` splitters (sklearn compatible)
-- [ ] 25. Accept any sklearn estimator, not only named models
+- [x] 25. Accept any sklearn estimator, not only named models
 - [ ] 26. Accept raw `mne.Epochs` directly
 - [ ] 27. Multi-class and regression targets
 - [ ] 28. Time-series split check (train past, test future)
@@ -37,7 +37,7 @@ Checked items are done.
 - [ ] 30. Detect normalization fit on the full dataset (preprocessing leak)
 - [ ] 31. Detect feature selection before splitting
 - [ ] 32. Detect subject identity leakage (re-ID check, links to NeuroGuard)
-- [ ] 33. JSON report output
+- [x] 33. JSON report output
 - [ ] 34. HTML report with figures
 - [ ] 35. Parallel CV (joblib) with progress
 - [ ] 36. Deterministic seeds everywhere and recorded in the report
