@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="app" style="--acc:#dcc07a">
+<div class="app" style="--acc:#94640f">
   <img class="poster" src="poster.jpg" alt="">
   <canvas class="scene" aria-hidden="true"></canvas>
   <main class="panel">
@@ -23,7 +23,7 @@
         <button data-v="leaky" aria-pressed="true">Random windows</button><button data-v="honest" aria-pressed="false">Whole trials</button>
       </div>
       <canvas class="plot" id="tl" style="height:110px" role="img" aria-label="Three trials cut into windows; test windows that overlap training windows are marked"></canvas>
-      <p class="note"><span style="color:rgba(238,240,242,.6)">■</span> train &nbsp; <span style="color:#7cc4ff">■</span> test &nbsp; <span style="color:#ff9d5c">■</span> test window that shares samples with a training window</p>
+      <p class="note"><span style="color:var(--c-train)">■</span> train &nbsp; <span style="color:var(--c-test)">■</span> test &nbsp; <span style="color:var(--c-leak)">■</span> test window that shares samples with a training window</p>
       <label class="note" for="ov">Window overlap: <b id="ovv">87.5%</b></label>
       <input id="ov" type="range" min="0" max="5" step="1" value="5">
     </section>
