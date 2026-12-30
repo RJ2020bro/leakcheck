@@ -53,12 +53,24 @@
     </section>
 
     <section class="card" aria-labelledby="h-d">
-      <h2 id="h-d">Check your own split</h2>
-      <p class="note"><code>inspect_split</code> reads only the split indices, so it runs in milliseconds and fits in a unit test. <code>PurgedTrialSplit</code> is the drop-in fix.</p>
-      <pre class="code" id="code-d"><code>from sklearn.model_selection import KFold
-from leakcheck import PurgedTrialSplit, inspect_split
+      <h2 id="h-d">Test your own split</h2>
+      <p class="note">Save your split as a CSV, one row per window, and drop it here. The check runs in this page; the file is not uploaded. Columns: <code>fold</code> (the test fold each window is in), <code>trial</code>, and if you have them <code>subject</code>, <code>recording</code>, <code>start</code>, <code>stop</code> (sample indices).</p>
+      <pre class="code" id="code-x"><code>import numpy as np, pandas as pd
+fold = np.full(len(X), -1)
+for k, (tr, te) in enumerate(cv.split(X, y, groups)):
+    fold[te] = k
+pd.DataFrame(dict(fold=fold, trial=trial, subject=subject,
+    recording=recording, start=start, stop=stop)).to_csv("split.csv", index=False)</code></pre>
+      <div class="row"><button class="btn" data-copy="code-x">Copy code</button></div>
+      <label class="file"><input type="file" id="ownFile" accept=".csv,.tsv,.txt,text/csv"><span>Choose split.csv</span></label>
+      <label class="note" for="ownCsv">Or paste it</label>
+      <textarea id="ownCsv" rows="5" spellcheck="false" placeholder="fold,trial,subject,recording,start,stop&#10;0,S1-t0,S1,S1-r1,0,160&#10;…"></textarea>
+      <div class="row"><button class="btn" id="ownRun">Check the split</button><button class="btn ghost" id="ownExL">Try a leaky one</button><button class="btn ghost" id="ownExH">Try a clean one</button></div>
+      <div id="ownOut" aria-live="polite"></div>
+      <p class="note">Every window outside a fold's test set counts as training for that fold, as in K-fold. For purged or custom training sets, use <code>inspect_split</code> in Python, which reads the real training indices:</p>
+      <pre class="code" id="code-d"><code>from leakcheck import PurgedTrialSplit, inspect_split
 
-rep = inspect_split(KFold(5, shuffle=True), len(X), trial=trial,
+rep = inspect_split(cv, len(X), trial=trial,
                     recording=recording, start=start, stop=stop)
 assert not rep.leaks, rep.to_markdown()
 
