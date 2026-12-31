@@ -80,3 +80,4 @@ textarea { width:100%; font:400 12.5px/1.5 var(--mono); color:var(--ink); backgr
 .tbl { width:100%; border-collapse:collapse; font:400 13px var(--sans); margin-top:8px; }
 .tbl th { text-align:left; font-weight:600; color:var(--dim); border-bottom:1px solid var(--line); padding:6px 4px; vertical-align:bottom; }
 .tbl td { font-family:var(--mono); padding:5px 4px; border-bottom:1px solid var(--line); }
+#ownOut .row { margin-top:12px; }
